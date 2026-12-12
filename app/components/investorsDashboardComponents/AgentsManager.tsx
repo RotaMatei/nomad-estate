@@ -120,7 +120,7 @@ export default function AgentsManager({ agencyId, colorScheme, profileName, prof
           <TextField
             size="small"
             variant="outlined"
-            placeholder="Search users by name..."
+            placeholder="Their account email"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             InputProps={{
@@ -145,7 +145,7 @@ export default function AgentsManager({ agencyId, colorScheme, profileName, prof
         <Box sx={{ mb: 4 }}>
           <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 500 }}>Search Results</Typography>
           {results.length === 0 ? (
-            <Typography variant="body2" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>No users found.</Typography>
+            <Typography variant="body2" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>No account with that email. Type the whole address.</Typography>
           ) : (
             <Box
               sx={{
