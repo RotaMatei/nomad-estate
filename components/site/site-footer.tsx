@@ -22,6 +22,7 @@ const LINKS = [
     items: [
       { href: '/about', label: 'About Nomad Estate' },
       { href: '/contact', label: 'Contact' },
+      { href: '/privacy', label: 'Privacy' },
     ],
   },
 ];

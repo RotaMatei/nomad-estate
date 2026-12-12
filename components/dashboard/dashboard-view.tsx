@@ -36,7 +36,7 @@ import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useSession } from '@/hooks/use-session';
-import { useAgents, useDeleteProperty, usePortfolio, useUserSearch } from '@/lib/dashboard/queries';
+import { isEmail, useAgents, useDeleteProperty, usePortfolio, useUserSearch } from '@/lib/dashboard/queries';
 import { formatPrice, formatYield } from '@/lib/properties/format';
 import { PROPERTY_TYPE_LABEL } from '@/lib/properties/labels';
 import type { Listing } from '@/lib/properties/types';
@@ -471,15 +471,17 @@ function AgentsManager({ agencyId }: { agencyId: string }) {
         </label>
         <div className="relative mt-2">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-          <Input id="agent-search" type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Name of a registered user" className="pl-9" />
+          <Input id="agent-search" type="email" autoComplete="off" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Their account email" className="pl-9" />
         </div>
         <div aria-live="polite" className="mt-3">
-          {term.trim().length < 2 ? (
-            <p className="text-sm text-muted-foreground">Type at least two letters of their name.</p>
+          {!isEmail(term) ? (
+            <p className="text-sm text-muted-foreground">Type the full email address of their account.</p>
           ) : search.isLoading ? (
             <Skeleton className="h-10 w-full" />
           ) : candidates.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No user with that name. They need a Nomad Estate account first.</p>
+            <p className="text-sm text-muted-foreground">
+              {search.data?.length ? 'They are already one of your agents.' : 'No account with that email. They need a Nomad Estate account first.'}
+            </p>
           ) : (
             <ul className="space-y-1">
               {candidates.map((u) => (

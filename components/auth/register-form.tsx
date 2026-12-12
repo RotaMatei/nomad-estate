@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { z } from 'zod';
 import { AuthShell } from './auth-shell';
 import { LocationFields } from './location-fields';
+import { env } from '@/app/config/env';
 import api from '@/app/lib/api';
 import Stepper, { Step } from '@/components/reactbits/stepper';
 import { Button } from '@/components/ui/button';
@@ -321,7 +322,8 @@ function InvestorRegister() {
       if (data?.accessToken) {
         persistSession(data, 'user', `${values.firstName} ${values.lastName}`);
         toast.success('Account created');
-        router.push('/properties');
+        // the profile page asks the optional budget, goal and country questions (Rust API only)
+        router.push(env.apiFlavor === 'rust' ? '/user' : '/properties');
       } else {
         setDone(values.email);
       }
@@ -530,6 +532,12 @@ export function RegisterForm() {
       </Tabs>
       {/* Separate components so switching account type starts a clean form */}
       {kind === 'agency' ? <AgencyRegister key="agency" /> : <InvestorRegister key="investor" />}
+      <p className="mt-5 text-center text-xs text-muted-foreground">
+        What we do with your details:{' '}
+        <Link href="/privacy" className="underline underline-offset-4">
+          Privacy
+        </Link>
+      </p>
     </AuthShell>
   );
 }

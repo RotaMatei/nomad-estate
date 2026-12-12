@@ -69,11 +69,14 @@ export function useAgents(agencyId: string | null) {
   return { agents: query.data ?? [], isLoading: query.isLoading, add, remove };
 }
 
+// The API only matches a whole email address, so accounts cannot be browsed.
+export const isEmail = (term: string) => /^\S+@\S+\.\S+$/.test(term.trim());
+
 export function useUserSearch(term: string) {
   const q = term.trim();
   return useQuery({
     queryKey: ['user-search', q],
-    enabled: q.length >= 2,
+    enabled: isEmail(q),
     queryFn: () => searchUsersByName(q),
     staleTime: 30_000,
   });

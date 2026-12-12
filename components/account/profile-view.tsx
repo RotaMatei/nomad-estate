@@ -8,6 +8,7 @@ import * as React from 'react';
 import { toast } from 'sonner';
 import { env } from '@/app/config/env';
 import { getAgencyDetails, getUserProfile } from '@/app/lib/propertyApi';
+import { InvestorGoals } from '@/components/account/investor-goals';
 import { ListingFacts, ListingImage, ListingPlace, SaveButton } from '@/components/properties/listing-parts';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
@@ -173,7 +174,10 @@ function Profile({ session }: { session: Session }) {
           </Button>
         </section>
       ) : (
-        <SavedProperties />
+        <div className="min-w-0 space-y-12">
+          {env.apiFlavor === 'rust' && <InvestorGoals userId={session.id} />}
+          <SavedProperties />
+        </div>
       )}
     </div>
   );
@@ -184,7 +188,7 @@ function SavedProperties() {
   const { listings: saved, isLoading } = useListingsByIds(savedIds);
 
   return (
-    <section aria-labelledby="saved-title" className="min-w-0">
+    <section aria-labelledby="saved-title">
       <h2 id="saved-title" className="font-display text-2xl font-semibold">
         Saved properties
         {saved.length > 0 && <span className="tabular ml-2 text-base font-normal text-muted-foreground">{saved.length}</span>}
