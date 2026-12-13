@@ -15,6 +15,8 @@ import Link from 'next/link';
 import * as React from 'react';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { toast } from 'sonner';
+import { env } from '@/app/config/env';
+import { Inquiries } from '@/components/dashboard/inquiries';
 import { ListingImage, ListingPlace, ScoreRing } from '@/components/properties/listing-parts';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
@@ -96,6 +98,8 @@ function AgencyDashboard({ agencyId, name }: { agencyId: string; name: string | 
           </Link>
         </Button>
       </header>
+
+      {env.apiFlavor === 'rust' && <Inquiries agencyId={agencyId} />}
 
       {isError ? (
         <Empty className="py-16">

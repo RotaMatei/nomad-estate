@@ -463,6 +463,9 @@ function AgencyCard({ details, agencyName }: { details: PropertyDetails; agencyN
               <Button type="submit" className="w-full rounded-full" disabled={form.formState.isSubmitting}>
                 {form.formState.isSubmitting ? 'Sending' : 'Contact agency'}
               </Button>
+              <p className="text-xs text-muted-foreground">
+                The agent and agency get your message with your name and email, and your phone number if you ask for a call.
+              </p>
             </form>
           </Form>
         )}

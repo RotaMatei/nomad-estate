@@ -17,7 +17,7 @@ const SECTIONS: { title: string; body?: string; items?: string[] }[] = [
       'Your account: email, name, phone, date of birth, country and city, and a one-way fingerprint of your password (never the password itself). Agencies also give company details. We need these to run the account you asked for.',
       'If you sign in with Google, we receive your name and email from Google.',
       'Sign-in records: the time and internet (IP) address of your last sign-in, and failed attempts, to protect accounts.',
-      'Properties you save, and inquiries you send. An inquiry, with your message and how you want to be contacted, is for the agent and agency of that listing.',
+      'Properties you save, and inquiries you send. The agent and agency of that listing get your message, how you want to be contacted, your name and email, and your phone number if you ask for a call. The agent is also sent this by email.',
       'Messages from the contact form, with any file you attach, so we can answer you.',
       'If an agency adds you as one of its agents, using your email, it sees your name and email.',
     ],

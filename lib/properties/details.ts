@@ -132,12 +132,13 @@ export function usePropertyDetails(id: string) {
   });
 }
 
-export const CONTACT_METHODS = ['EMAIL', 'CALL', 'CHAT', 'FORM'] as const;
-export type ContactMethod = (typeof CONTACT_METHODS)[number];
+/** What the form offers. There is no chat to answer in, so `CHAT` only survives on older inquiries. */
+export const CONTACT_METHODS = ['EMAIL', 'CALL', 'FORM'] as const;
+export type ContactMethod = (typeof CONTACT_METHODS)[number] | 'CHAT';
 export const CONTACT_METHOD_LABEL: Record<ContactMethod, string> = {
   EMAIL: 'Email me',
   CALL: 'Call me',
-  CHAT: 'Chat on the platform',
+  CHAT: 'Chat',
   FORM: 'No preference',
 };
 
