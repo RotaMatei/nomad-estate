@@ -29,7 +29,7 @@ import { useSession } from '@/hooks/use-session';
 import { canOptimise } from '@/lib/image-hosts.mjs';
 import { errorStatus } from '@/lib/auth/session';
 import { CONTACT_METHODS, CONTACT_METHOD_LABEL, humanize, sendInquiry, usePropertyDetails, type PropertyDetails } from '@/lib/properties/details';
-import { flownPhoto, photoArrived, usePhotoFlight } from '@/lib/photo-flight';
+import { flownPhoto, photoArrived, useLanded, usePhotoFlight } from '@/lib/photo-flight';
 import { DEFAULT_FILTERS } from '@/lib/properties/filters';
 import { formatArea, formatCoords, formatPrice, formatYield } from '@/lib/properties/format';
 import { BENEFIT_LABEL, GOAL_LABEL, PROPERTY_TYPE_LABEL } from '@/lib/properties/labels';
@@ -40,6 +40,7 @@ export function PropertyDetailsView({ id }: { id: string }) {
   const notFound = errorStatus(error) === 404;
   // reached from a card: its photo is shown at once, and the browser flies it here from the card
   const photo = flownPhoto(id);
+  const landed = useLanded();
   React.useLayoutEffect(photoArrived, []);
 
   return (
@@ -52,7 +53,7 @@ export function PropertyDetailsView({ id }: { id: string }) {
           </Link>
         </Button>
 
-        {isLoading ? (
+        {isLoading || !landed ? (
           <div aria-busy="true" aria-label="Loading property" className="space-y-6">
             {photo ? (
               <div className="flown-photo aspect-[4/3] w-full rounded-xl sm:aspect-[16/8]" style={{ backgroundImage: `url("${photo}")` }} />
