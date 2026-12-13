@@ -74,6 +74,13 @@ export function FilterBar({ filters, setFilters, countries, hasArea, onClearArea
   const describing = !!ask?.enabled;
   const [cityDraft, setCityDraft] = React.useState('');
   const active = countActiveFilters(filters);
+  // emptied from outside the box (Clear filters in the results, the back button): the box empties with it
+  const empty = !filters.q && active === 0;
+  const [wasEmpty, setWasEmpty] = React.useState(empty);
+  if (wasEmpty !== empty) {
+    setWasEmpty(empty);
+    if (empty) setQuery('');
+  }
   const countryById = React.useMemo(() => new Map(countries.map((c) => [c.id, c])), [countries]);
 
   const locationCount = filters.countries.length + filters.cities.length;
@@ -372,7 +379,7 @@ export function FilterBar({ filters, setFilters, countries, hasArea, onClearArea
         </ul>
       )}
 
-      {ask?.note && <AskNoteLine ask={ask} />}
+      {ask?.note && !(empty && ask.note.kind === 'applied') && <AskNoteLine ask={ask} />}
     </div>
   );
 }

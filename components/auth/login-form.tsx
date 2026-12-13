@@ -12,7 +12,7 @@ import { env } from '@/app/config/env';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { errorStatus, finishGoogleSignIn, googleSignInUrl, persistSession, signIn } from '@/lib/auth/session';
+import { errorMessage, errorStatus, finishGoogleSignIn, googleSignInUrl, persistSession, signIn } from '@/lib/auth/session';
 
 const schema = z.object({
   email: z.string().trim().toLowerCase().email('Enter a valid email address.'),
@@ -64,11 +64,13 @@ export function LoginForm() {
     } catch (e) {
       const status = errorStatus(e);
       setFormError(
-        status === 429
-          ? 'Too many attempts. Wait a minute, then try again.'
-          : status == null || status >= 500
-            ? 'The server did not answer. Check your connection and try again.'
-            : 'That email and password do not match an account. Check both and try again.',
+        status === 403
+          ? errorMessage(e, 'This account is locked for a while. Try again later.')
+          : status === 429
+            ? 'Too many attempts. Wait a minute, then try again.'
+            : status == null || status >= 500
+              ? 'The server did not answer. Check your connection and try again.'
+              : 'That email and password do not match an account. Check both and try again.',
       );
     }
   };

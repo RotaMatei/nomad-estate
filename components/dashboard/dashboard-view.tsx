@@ -37,6 +37,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { useSession } from '@/hooks/use-session';
 import { isEmail, useAgents, useDeleteProperty, usePortfolio, useUserSearch } from '@/lib/dashboard/queries';
 import { formatPrice, formatYield } from '@/lib/properties/format';
@@ -155,6 +156,8 @@ const yieldConfig = { yieldPct: { label: 'Gross yield', color: 'var(--chart-1)' 
 const countryConfig = { count: { label: 'Listings', color: 'var(--chart-2)' } } satisfies ChartConfig;
 
 function Charts({ listings }: { listings: Listing[] }) {
+  // eight city names do not fit side by side on a phone, so they are slanted there
+  const narrow = useIsMobile();
   const byYield = React.useMemo(
     () =>
       [...listings]
@@ -179,7 +182,7 @@ function Charts({ listings }: { listings: Listing[] }) {
         <ChartContainer config={yieldConfig} className="mt-4 h-64 w-full">
           <BarChart data={byYield} margin={{ left: -16, right: 4 }} accessibilityLayer>
             <CartesianGrid vertical={false} />
-            <XAxis dataKey="name" tickLine={false} axisLine={false} tickMargin={8} interval={0} tickFormatter={(v: string) => (v.length > 9 ? `${v.slice(0, 8)}…` : v)} />
+            <XAxis dataKey="name" tickLine={false} axisLine={false} tickMargin={8} interval={0} tickFormatter={(v: string) => (v.length > 9 ? `${v.slice(0, 8)}…` : v)} angle={narrow ? -45 : 0} textAnchor={narrow ? 'end' : 'middle'} height={narrow ? 68 : 30} />
             <YAxis tickLine={false} axisLine={false} tickFormatter={(v: number) => `${v}%`} />
             <ChartTooltip cursor={false} content={<ChartTooltipContent labelFormatter={(_, p) => p?.[0]?.payload?.title} />} />
             <Bar dataKey="yieldPct" fill="var(--color-yieldPct)" radius={[6, 6, 0, 0]} />

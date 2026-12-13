@@ -11,6 +11,8 @@ export interface AuthResponse {
   refreshToken: string;
   RefreshJTI?: string;
   sub?: string;
+  /** The person's or company's name (Rust API) */
+  name?: string;
   firstName?: string;
   lastName?: string;
 }
@@ -28,7 +30,7 @@ export function persistSession(data: AuthResponse, kind: AccountKind, name?: str
     } catch {}
   }
   if (sub) tokenStorage.setUserId(sub);
-  const fullName = name ?? [data.firstName, data.lastName].filter(Boolean).join(' ');
+  const fullName = name ?? data.name ?? [data.firstName, data.lastName].filter(Boolean).join(' ');
   if (fullName) tokenStorage.setUserName(fullName);
   try {
     if (data.RefreshJTI) localStorage.setItem('jti', data.RefreshJTI);
@@ -58,7 +60,8 @@ export async function signIn(email: string, password: string): Promise<AccountKi
     return 'user';
   } catch (userError) {
     const status = errorStatus(userError);
-    if (status === 429 || (status != null && status >= 500)) throw userError;
+    // 403 is a locked account: trying the agency login next would replace that with "wrong password"
+    if (status === 403 || status === 429 || (status != null && status >= 500)) throw userError;
     const { data } = await api.post<AuthResponse>('/auth/agency/login', { email, password });
     persistSession(data, 'agency');
     return 'agency';
