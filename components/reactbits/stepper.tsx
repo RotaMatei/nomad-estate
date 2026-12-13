@@ -1,5 +1,6 @@
 // React Bits Stepper (TS + Tailwind), restyled with the Nomad Estate tokens.
-// Local changes: `onBeforeNext` gate for per-step validation, step circles only navigate backwards, token colours.
+// Local changes: `onBeforeNext` gate for per-step validation, step circles only navigate backwards, token colours,
+// height follows the step's content.
 'use client';
 
 import React, { useState, Children, useRef, useLayoutEffect, type HTMLAttributes, type ReactNode } from 'react';
@@ -189,7 +190,7 @@ function StepContentWrapper({
     >
       <AnimatePresence initial={false} mode="sync" custom={direction}>
         {!isCompleted && (
-          <SlideTransition key={currentStep} direction={direction} onHeightReady={h => setParentHeight(h)}>
+          <SlideTransition key={currentStep} direction={direction} onHeightReady={setParentHeight}>
             {children}
           </SlideTransition>
         )}
@@ -207,11 +208,16 @@ interface SlideTransitionProps {
 function SlideTransition({ children, direction, onHeightReady }: SlideTransitionProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
+  // Watch the box, not the props: fields grow (error messages, a region select appearing) without this re-rendering.
   useLayoutEffect(() => {
-    if (containerRef.current) {
-      onHeightReady(containerRef.current.offsetHeight);
-    }
-  }, [children, onHeightReady]);
+    const box = containerRef.current;
+    if (!box) return;
+    const measure = () => onHeightReady(box.offsetHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [onHeightReady]);
 
   return (
     <motion.div

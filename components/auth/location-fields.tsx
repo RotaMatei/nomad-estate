@@ -139,7 +139,14 @@ export function LocationFields<T extends FieldValues>({ form }: { form: UseFormR
     queryKey: ['cities', countryId, hasStates ? stateId : 'all'],
     enabled: !!countryId && states.isFetched && (!hasStates || !!stateId),
     staleTime: Infinity,
-    queryFn: () => list(hasStates ? `/cities/retrieve/get-all-by-state/${stateId}` : `/cities/retrieve/get-all-by-country/${countryId}`),
+    queryFn: async () => {
+      if (hasStates) {
+        const inRegion = await list(`/cities/retrieve/get-all-by-state/${stateId}`);
+        if (inRegion.length) return inRegion;
+      }
+      // not every city is filed under a region: offer the whole country's rather than none
+      return list(`/cities/retrieve/get-all-by-country/${countryId}`);
+    },
   });
 
   return (
